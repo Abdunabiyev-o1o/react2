@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 
 const App = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [formData, setFormData] = useState({ name: '', phone: '', agree: false });
+  let [isOpen, setIsOpen] = useState(false);
+  let [formData, setFormData] = useState({ name: '', phone: '', agree: false });
 
-  const openModal = () => setIsOpen(true);
-  const closeModal = () => {
+  let openModal = () => setIsOpen(true);
+  let closeModal = () => {
     setIsOpen(false);
     setFormData({ name: '', phone: '', agree: false }); 
   };
 
-  const isFormValid = formData.name && formData.phone && formData.agree;
+  let isFormValid = formData.name && formData.phone && formData.agree;
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
@@ -64,10 +64,10 @@ const App = () => {
 
             <div className="space-y-5">
               <div className="space-y-1">
-                <label className="text-sm font-semibold text-gray-700 ml-1">To'liq ismingiz</label>
+                <label className="text-sm font-semibold text-gray-700 ml-1">Enter your name</label>
                 <input 
                   type="text" 
-                  placeholder="Masalan: Azizbek" 
+                  placeholder="For example Siroj" 
                   value={formData.name}
                   onChange={(e) => setFormData({...formData, name: e.target.value})}
                   className="w-full px-6 py-4 bg-gray-50 border-2 border-transparent focus:border-orange-500 focus:bg-white rounded-2xl outline-none transition-all"
@@ -75,7 +75,7 @@ const App = () => {
               </div>
 
               <div className="space-y-1">
-                <label className="text-sm font-semibold text-gray-700 ml-1">Telefon raqam</label>
+                <label className="text-sm font-semibold text-gray-700 ml-1">phone number</label>
                 <input 
                   type="tel" 
                   placeholder="+998 90 123 45 67" 
@@ -94,7 +94,7 @@ const App = () => {
                   onChange={(e) => setFormData({...formData, agree: e.target.checked})}
                 />
                 <label htmlFor="check" className="text-sm text-gray-500 cursor-pointer select-none">
-                  Xizmat ko'rsatish shartlariga roziman
+                  Agree
                 </label>
               </div>
 
@@ -106,14 +106,14 @@ const App = () => {
                       ? 'bg-orange-600 text-white shadow-orange-200 hover:bg-orange-700' 
                       : 'bg-gray-200 text-gray-400 cursor-not-allowed'}`}
                 >
-                  Ma'lumotni yuborish
+                  Send ✅
                 </button>
 
                 <button 
                   onClick={closeModal}
                   className="w-full py-4 text-gray-500 font-semibold hover:bg-gray-100 rounded-2xl transition-all"
                 >
-                  Bekor qilish
+                  Yopish
                 </button>
               </div>
             </div>
